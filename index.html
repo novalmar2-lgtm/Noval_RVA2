@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Seeker App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        grayLight: '#D3D3D3',
+                        grayMid: '#A9A9A9',
+                        grayDark: '#808080',
+                        darkBrown: '#2B1212',
+                        yellowBtn: '#FFCC00',
+                        formBg: '#C9B8B8',
+                        fbBlue: '#1877F2',
+                        googleRed: '#EA4335',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .mobile-view {
+                max-width: 420px !important;
+                margin: 0 auto !important;
+                border-radius: 1rem !important;
+                box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            }
+            .desktop-view {
+                max-width: 100% !important;
+                border-radius: 0 !important;
+            }
+            .btn-hover {
+                @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-md;
+            }
+            .input-line {
+                @apply border-b border-black bg-transparent outline-none px-1 w-full;
+            }
+            .hide {
+                display: none !important;
+            }
+            .shape-bg {
+                background: linear-gradient(135deg, #e0e0e0 0%, #d0d0d0 100%);
+                clip-path: polygon(0 0, 100% 20%, 100% 80%, 0 100%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-grayLight text-black font-sans transition-all duration-500">
+
+    <!-- ✅ FIXED: View Switch Button + Script -->
+<style>
+.hide { display: none !important; }
+/* Make sure button is always on top and clickable */
+#viewSwitch {
+    cursor: pointer !important;
+    position: relative !important;
+    z-index: 9999 !important;
+    pointer-events: auto !important;
+}
+/* Optional: smooth transition */
+#viewSwitch * {
+    transition: all 0.2s ease;
+}
+</style>
+
+<!-- View Switch Button -->
+<div class="fixed top-4 right-4 z-50">
+    <button id="viewSwitch" class="bg-yellowBtn text-black px-4 py-2 rounded-full font-bold shadow-lg flex items-center gap-2">
+        <i class="fa fa-mobile-phone text-xl" id="mobileIcon"></i>
+        <i class="fa fa-desktop text-xl hide" id="desktopIcon"></i>
+        <span id="viewText">Mobile View</span>
+    </button>
+</div>
+
+<script>
+// ✅ VIEW SWITCH FUNCTION — WORKS 100%
+document.getElementById('viewSwitch').addEventListener('click', function() {
+    const mobileIcon = document.getElementById('mobileIcon');
+    const desktopIcon = document.getElementById('desktopIcon');
+    const viewText = document.getElementById('viewText');
+
+    // Toggle icons and text
+    mobileIcon.classList.toggle('hide');
+    desktopIcon.classList.toggle('hide');
+
+    if (viewText.textContent === "Mobile View") {
+        viewText.textContent = "Web View";
+        // --- ADD YOUR WEB VIEW STYLES/CHANGES HERE ---
+        document.body.classList.add('web-view');
+        document.body.classList.remove('mobile-view');
+    } else {
+        viewText.textContent = "Mobile View";
+        // --- ADD YOUR MOBILE VIEW STYLES/CHANGES HERE ---
+        document.body.classList.add('mobile-view');
+        document.body.classList.remove('web-view');
+    }
+});
+
+// Set default view on load
+document.body.classList.add('mobile-view');
+</script>
+
+    <!-- Main Container -->
+    <div id="mainContainer" class="min-h-screen transition-all duration-500 desktop-view">
+
+        <!-- ===================== SCREEN 1: LOGIN ===================== -->
+        <section id="screen1" class="shape-bg min-h-screen flex flex-col items-center justify-center p-8 relative">
+            <!-- Logo -->
+            <div class="w-40 h-40 mb-4 rounded-full bg-white shadow-xl flex items-center justify-center p-2">
+                <img src="https://picsum.photos/id/1/200/200" alt="Job Seeker Logo" class="w-full h-full rounded-full object-contain">
+            </div>
+            <h1 class="text-3xl font-bold mb-10">Job Seeker</h1>
+
+            <!-- Inputs -->
+            <div class="w-full max-w-md space-y-6">
+                <input type="text" placeholder="" class="w-full h-14 bg-grayMid rounded-lg px-4 outline-none">
+                <input type="password" placeholder="" class="w-full h-14 bg-grayMid rounded-lg px-4 outline-none">
+
+   <!-- Social Login & Buttons -->
+<div class="flex flex-col items-center w-full max-w-md">
+    <!-- Social Login Buttons ONLY -->
+    <div class="flex justify-center gap-6 my-4">
+        <!-- Facebook Sign In Button -->
+        <button id="fbLoginBtn" class="w-10 h-10 rounded-full bg-fbBlue text-white flex items-center justify-center text-xl hover:scale-110 transition cursor-pointer" style="position: relative; z-index: 99999; pointer-events: auto !important; background: #1877F2; border: none;">
+            <i class="fa fa-facebook-f"></i>
+        </button>
+
+        <!-- Google Sign In Button -->
+        <button id="googleLoginBtn" class="w-10 h-10 rounded-full bg-googleRed text-white flex items-center justify-center text-xl hover:scale-110 transition cursor-pointer" style="position: relative; z-index: 99999; pointer-events: auto !important; background: #EA4335; border: none;">
+            <i class="fa fa-google"></i>
+        </button>
+    </div>
+
+    <!-- ONLY Create Account Button HERE -->
+    <!-- YOUR ORIGINAL SIGN IN BUTTON IS ALREADY ABOVE THIS - NO DUPLICATE HERE -->
+    <button id="createAccountBtn" class="w-full h-14 bg-grayMid rounded-lg text-xl font-semibold btn-hover">Create Account</button>
+</div>
+
+<!-- ============= PROTOTYPE FACEBOOK SIGN IN PAGE ============= -->
+<div id="fbSignInPage" class="hide fixed top-0 left-0 w-full h-full bg-white z-[99999] flex flex-col items-center justify-center p-6">
+    <div class="w-full max-w-md">
+        <h2 class="text-[#1877F2] text-4xl font-bold text-center mb-6">facebook</h2>
+        <input type="text" placeholder="Email or Phone Number" class="w-full p-3 mb-3 border border-gray-300 rounded-lg">
+        <input type="password" placeholder="Password" class="w-full p-3 mb-4 border border-gray-300 rounded-lg">
+        <button id="fbConfirmBtn" class="w-full bg-[#1877F2] text-white py-3 rounded-lg font-bold hover:bg-[#166fe5]">Log In</button>
+        <p class="text-center text-blue-600 text-sm mt-4 cursor-pointer">Forgot password?</p>
+        <button id="fbBackBtn" class="mt-6 w-full bg-gray-200 py-2 rounded-lg">← Back</button>
+    </div>
+</div>
+
+<!-- ============= PROTOTYPE GOOGLE SIGN IN PAGE ============= -->
+<div id="googleSignInPage" class="hide fixed top-0 left-0 w-full h-full bg-white z-[99999] flex flex-col items-center justify-center p-6">
+    <div class="w-full max-w-md text-center">
+        <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Google" class="mx-auto mb-6">
+        <h2 class="text-xl mb-4">Sign in with Google</h2>
+        <input type="text" placeholder="Email or phone" class="w-full p-3 mb-3 border border-gray-300 rounded-lg">
+        <button class="w-full bg-blue-500 text-white py-3 rounded-lg mt-2 hover:bg-blue-600">Next</button>
+        <button id="googleBackBtn" class="mt-6 w-full bg-gray-200 py-2 rounded-lg">← Back</button>
+    </div>
+</div>
+
+<!-- ============= PROTOTYPE CREATE ACCOUNT PAGE ============= -->
+<div id="createAccountPage" class="hide fixed top-0 left-0 w-full h-full bg-gray-100 z-[99999] flex flex-col items-center justify-center p-6 overflow-y-auto">
+    <div class="w-full max-w-md bg-white p-6 rounded-lg shadow-lg">
+        <h2 class="text-2xl font-bold text-center mb-6">Create New Account</h2>
+        
+        <input type="text" placeholder="Full Name" class="w-full p-3 mb-3 border border-gray-300 rounded-lg">
+        <input type="email" placeholder="Email Address" class="w-full p-3 mb-3 border border-gray-300 rounded-lg">
+        <input type="tel" placeholder="Phone Number" class="w-full p-3 mb-3 border border-gray-300 rounded-lg">
+        <input type="password" placeholder="Create Password" class="w-full p-3 mb-3 border border-gray-300 rounded-lg">
+        <input type="password" placeholder="Confirm Password" class="w-full p-3 mb-4 border border-gray-300 rounded-lg">
+
+        <button id="registerBtn" class="w-full bg-green-600 text-white py-3 rounded-lg font-bold hover:bg-green-700">Register</button>
+        <button id="createAccBackBtn" class="mt-4 w-full bg-gray-200 py-2 rounded-lg hover:bg-gray-300">← Back to Login</button>
+    </div>
+</div>
+
+<!-- Script -->
+<script>
+const fbPage = document.getElementById('fbSignInPage');
+const googlePage = document.getElementById('googleSignInPage');
+const createAccPage = document.getElementById('createAccountPage');
+
+// ---------- FACEBOOK LOGIN ----------
+document.getElementById('fbLoginBtn').addEventListener('click', function() {
+    fbPage.classList.remove('hide');
+});
+document.getElementById('fbBackBtn').addEventListener('click', function() {
+    fbPage.classList.add('hide');
+});
+document.getElementById('fbConfirmBtn').addEventListener('click', function() {
+    fbPage.classList.add('hide');
+    alert("✅ Facebook Sign In Successful!");
+    goToScreen(2);
+});
+
+// ---------- GOOGLE LOGIN ----------
+document.getElementById('googleLoginBtn').addEventListener('click', function() {
+    googlePage.classList.remove('hide');
+});
+document.getElementById('googleBackBtn').addEventListener('click', function() {
+    googlePage.classList.add('hide');
+});
+
+// ---------- CREATE ACCOUNT ----------
+document.getElementById('createAccountBtn').addEventListener('click', function() {
+    createAccPage.classList.remove('hide');
+});
+document.getElementById('createAccBackBtn').addEventListener('click', function() {
+    createAccPage.classList.add('hide');
+});
+document.getElementById('registerBtn').addEventListener('click', function() {
+    createAccPage.classList.add('hide');
+    alert("✅ Account Created Successfully! You can now sign in.");
+});
+</script>    <!-- Buttons -->
+                <button onclick="goToScreen(2)" class="w-full h-14 bg-grayMid rounded-lg text-xl font-semibold btn-hover">Sign in</button>
+                <button class="w-full h-14 bg-grayMid rounded-lg text-xl font-semibold btn-hover">Create Account</button>
+            </div>
+        </section>
+
+<!-- ===================== SCREEN 2: HOME / MENU ===================== -->
+<section id="screen2" class="min-h-screen bg-[#888888] p-4 relative">
+    <button onclick="goToScreen(1)" class="absolute top-2 left-2 text-black font-bold text-lg z-10">← Back</button>
+    <div class="grid grid-cols-2 gap-4 h-full min-h-[650px] pt-6">
+        <div id="btnApply" class="bg-[#D3D3D3] rounded-lg flex items-center justify-center cursor-pointer hover:bg-[#C0C0C0] transition">
+            <h3 class="text-5xl font-bold text-black">Apply</h3>
+        </div>
+        <div class="flex items-center justify-center relative">
+            <button id="bigApplyBtn" class="w-[420px] h-[120px] bg-[#FFCC00] rounded-full border-4 border-[#B8860B] text-[#444444] text-6xl font-bold shadow-lg cursor-pointer">
+                APPLY
+            </button>
+            <svg class="absolute right-[-15px] bottom-[-10px] w-24 h-24" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 10 L45 50 L55 40 L65 60 L75 50 L85 70 L70 80 L50 70 L35 85 L20 70 Z" fill="black" stroke="black" stroke-width="2"/>
+                <circle cx="48" cy="38" r="3" fill="black"/>
+                <circle cx="58" cy="48" r="3" fill="black"/>
+                <circle cx="68" cy="58" r="3" fill="black"/>
+            </svg>
+        </div>
+        <div class="relative flex items-center justify-center">
+            <div class="flex items-start gap-0">
+                <div class="bg-white border-2 border-black p-3 shadow-md">
+                    <p class="font-bold text-xl leading-tight">Star<br>Rating.</p>
+                </div>
+                <div class="bg-black border-2 border-black p-2 shadow-md">
+                    <div class="grid grid-cols-5 gap-1">
+                        <span class="text-lg text-yellow-400">★</span><span class="text-lg text-yellow-400">★</span><span class="text-lg text-yellow-400">★</span><span class="text-lg text-yellow-400">★</span><span class="text-lg text-yellow-400">★</span>
+                        <span class="text-lg text-yellow-400">★</span><span class="text-lg text-yellow-400">★</span><span class="text-lg text-yellow-400">★</span><span class="text-lg text-yellow-400">★</span><span class="text-lg text-yellow-400">★</span>
+                        <span class="text-lg text-yellow-400">★</span><span class="text-lg text-yellow-400">★</span><span class="text-lg text-yellow-400">★</span><span class="text-lg text-yellow-400">★</span><span class="text-lg text-yellow-400">☆</span>
+                        <span class="text-lg text-yellow-400">★</span><span class="text-lg text-yellow-400">★</span><span class="text-lg text-yellow-400">☆</span><span class="text-lg text-yellow-400">☆</span><span class="text-lg text-yellow-400">☆</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="btnRatings" class="bg-[#D3D3D3] rounded-lg flex items-center justify-center cursor-pointer hover:bg-[#C0C0C0] transition">
+            <h3 class="text-5xl font-bold text-black">Ratings</h3>
+        </div>
+        <div id="btnAbout" class="bg-[#D3D3D3] rounded-lg flex items-center justify-center cursor-pointer hover:bg-[#C0C0C0] transition">
+            <h3 class="text-5xl font-bold text-black">About Us</h3>
+        </div>
+        <div id="infoBtn" class="flex items-center justify-center cursor-pointer">
+            <div class="w-[220px] h-[220px] relative">
+                <div class="absolute inset-0 border-4 border-black bg-white" style="clip-path: polygon(0 0, 100% 0, 100% 75%, 70% 75%, 50% 100%, 30% 75%, 0 75%); border-radius: 50%;"></div>
+                <span class="absolute inset-0 flex items-center justify-center text-9xl font-bold text-black">i</span>
+            </div>
+        </div>
+    </div>
+    <div id="pageRatings" class="hide absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white p-6 rounded-lg shadow-2xl w-[85%] max-w-md z-20">
+        <h3 class="text-2xl font-bold mb-3">User Ratings</h3>
+        <div class="text-3xl text-yellow-500 mb-3">⭐⭐⭐⭐⭐</div>
+        <p><strong>Average:</strong> 4.7 / 5.0<br><strong>Total Reviews:</strong> 150+<br>Users love our fast and reliable service!</p>
+        <button onclick="closeSubPage('pageRatings')" class="mt-4 bg-gray-600 text-white px-4 py-2 rounded">Close</button>
+    </div>
+    <div id="pageAbout" class="hide absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white p-6 rounded-lg shadow-2xl w-[85%] max-w-md z-20">
+        <h3 class="text-2xl font-bold mb-3">About Us</h3>
+        <p>We are a trusted platform connecting job seekers with employers. Our mission is to make job hunting easy, fast, and accessible for everyone.</p>
+        <button onclick="closeSubPage('pageAbout')" class="mt-4 bg-gray-600 text-white px-4 py-2 rounded">Close</button>
+    </div>
+    <div id="pageInfo" class="hide absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white p-6 rounded-lg shadow-2xl w-[85%] max-w-md z-20">
+        <h3 class="text-2xl font-bold mb-3">App Information</h3>
+        <p><strong>Job Seeker App</strong><br>Version 1.0<br>Prototype Demo<br>Developed for demonstration purposes only.</p>
+        <button onclick="closeSubPage('pageInfo')" class="mt-4 bg-gray-600 text-white px-4 py-2 rounded">Close</button>
+    </div>
+</section>
+
+<!-- ===================== SCREEN 3: JOB HIRING ===================== -->
+<section id="screen3" class="min-h-screen bg-[#2B1212] p-4 hide">
+    <div class="max-w-4xl mx-auto h-full flex flex-col">
+        <div class="bg-[#D3D3D3] py-8 px-4 text-center rounded-t-md">
+            <h2 class="text-4xl font-bold text-black">Job Hiring</h2>
+        </div>
+        <div class="bg-[#888888] h-4"></div>
+        <div class="bg-[#D3D3D3] flex-1 p-4 space-y-4 rounded-b-md">
+            <div onclick="showJobDesc('Jollibee')" class="bg-[#A9A9A9] p-4 cursor-pointer hover:bg-[#999] transition">
+                <h3 class="text-3xl font-bold text-black">JOLLIBEE</h3>
+            </div>
+            <div onclick="showJobDesc('Gaisano')" class="bg-[#A9A9A9] p-4 rounded-md cursor-pointer hover:bg-[#999] transition">
+                <h3 class="text-3xl font-bold text-black">GAISANO</h3>
+            </div>
+            <div onclick="showJobDesc('BPO')" class="bg-[#A9A9A9] p-4 rounded-md cursor-pointer hover:bg-[#999] transition">
+                <h3 class="text-3xl font-bold text-black">BPO</h3>
+            </div>
+            <div class="bg-[#A9A9A9] p-4 rounded-md h-20"></div>
+        </div>
+        <button onclick="goToScreen(2)" class="mt-4 bg-[#D3D3D3] text-black font-bold py-3 rounded-md">← Back to Menu</button>
+    </div>
+</section>
+
+<!-- ===================== SCREEN 5: JOB DESCRIPTION ===================== -->
+<section id="screen5" class="min-h-screen bg-[#2B1212] p-4 hide relative flex items-center justify-center">
+    <div class="w-[90%] max-w-3xl h-[85vh] bg-[#E0E0E0] rounded-md relative">
+        <h2 class="text-4xl font-bold text-center py-6">Job description</h2>
+        <div id="jobDescText" class="px-8 pb-8 text-lg leading-relaxed text-black">
+            <!-- Description loads here -->
+        </div>
+        <div class="absolute bottom-8 right-8">
+            <button onclick="goToScreen(4)" class="bg-[#A9A9A9] text-black font-bold py-4 px-8 rounded-md text-2xl hover:bg-[#909090] transition">
+                Apply Now
+            </button>
+        </div>
+    </div>
+    <button onclick="goToScreen(3)" class="absolute top-4 left-4 text-white font-bold text-lg">← Back to Job Hiring</button>
+</section>
+
+<!-- ===================== SCREEN 4: APPLICATION FORM ===================== -->
+<section id="screen4" class="min-h-screen bg-[#2B1212] p-4 hide">
+    <div class="max-w-3xl mx-auto bg-[#E2E2E2] p-6 rounded-md">
+        <div class="bg-[#C7B8B8] p-5 mb-6 rounded-md grid grid-cols-2 gap-2">
+            <div>
+                <p class="text-lg">Employer Information:</p>
+                <p class="text-lg mt-4">Workplace:</p>
+                <p class="text-lg mt-4">Position Offer:</p>
+            </div>
+            <div>
+                <p class="text-lg text-right">Company Name:</p>
+                <p class="text-lg mt-4 text-right">Address:</p>
+                <p class="text-lg mt-4 text-right">Job Title:</p>
+            </div>
+        </div>
+        <div class="bg-[#C7B8B8] p-8 rounded-md">
+            <h2 class="text-4xl font-bold text-center mb-8">Applicants' Personal information</h2>
+            <div class="mb-8 space-y-2">
+                <div class="flex items-center">
+                    <span class="text-lg w-48">FieldInformationFull Name</span>
+                    <input type="text" class="flex-1 border-b border-black bg-transparent outline-none">
+                </div>
+                <div class="flex items-center">
+                    <span class="text-lg w-48">ContactNumber</span>
+                    <input type="text" class="flex-1 border-b border-black bg-transparent outline-none">
+                </div>
+                <div class="flex items-center">
+                    <span class="text-lg w-48">Email Address</span>
+                    <input type="email" class="flex-1 border-b border-black bg-transparent outline-none">
+                </div>
+                <div class="flex items-center">
+                    <span class="text-lg w-48">Date of Birth</span>
+                    <input type="text" class="flex-1 border-b border-black bg-transparent outline-none">
+                </div>
+                <div class="flex items-center">
+                    <span class="text-lg w-48">Gender</span>
+                    <input type="text" class="flex-1 border-b border-black bg-transparent outline-none">
+                </div>
+                <div class="flex items-center">
+                    <span class="text-lg w-48">Civil Status</span>
+                    <input type="text" class="flex-1 border-b border-black bg-transparent outline-none">
+                </div>
+                <div class="flex items-center">
+                    <span class="text-lg w-48">Nationality</span>
+                    <input type="text" class="flex-1 border-b border-black bg-transparent outline-none">
+                </div>
+                <div class="flex items-center">
+                    <span class="text-lg w-48">Current Address</span>
+                    <input type="text" class="flex-1 border-b border-black bg-transparent outline-none">
+                </div>
+            </div>
+            <div class="mb-8">
+                <p class="text-lg font-semibold mb-2">Employment Information</p>
+                <p class="text-lg mb-2">Have you worked for this company before?</p>
+                <div class="flex items-center gap-6 mb-3">
+                    <label class="flex items-center gap-2 text-lg"><input type="checkbox"> Yes</label>
+                    <label class="flex items-center gap-2 text-lg"><input type="checkbox"> No</label>
+                </div>
+                <p class="text-lg mb-2">If Yes:</p>
+                <div class="flex items-center mb-2"><span class="text-lg w-40">Previous Position:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+                <div class="flex items-center mb-2"><span class="text-lg w-40">Employment Dates:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+                <div class="flex items-center mb-3"><span class="text-lg w-40">Date Available to Start:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+                <p class="text-lg mb-2">Available on Weekends?</p>
+                <div class="flex items-center gap-6 mb-3">
+                    <label class="flex items-center gap-2 text-lg"><input type="checkbox"> Yes</label>
+                    <label class="flex items-center gap-2 text-lg"><input type="checkbox"> No</label>
+                </div>
+                <p class="text-lg mb-2">Available for Overtime?</p>
+                <div class="flex items-center gap-6">
+                    <label class="flex items-center gap-2 text-lg"><input type="checkbox"> Yes</label>
+                    <label class="flex items-center gap-2 text-lg"><input type="checkbox"> No</label>
+                </div>
+            </div>
+            <div class="mb-8">
+                <div class="grid grid-cols-3 text-lg font-semibold mb-2"><span>Level</span><span>School Name</span><span>Year Graduated</span></div>
+                <div class="grid grid-cols-3 text-lg mb-1"><span>Elementary</span><input type="text" class="border-b border-black bg-transparent outline-none"><input type="text" class="border-b border-black bg-transparent outline-none"></div>
+                <div class="grid grid-cols-3 text-lg mb-1"><span>High School</span><input type="text" class="border-b border-black bg-transparent outline-none"><input type="text" class="border-b border-black bg-transparent outline-none"></div>
+                <div class="grid grid-cols-3 text-lg mb-1"><span>College/University</span><input type="text" class="border-b border-black bg-transparent outline-none"><input type="text" class="border-b border-black bg-transparent outline-none"></div>
+                <div class="grid grid-cols-3 text-lg"><span>Other Certifications</span><input type="text" class="border-b border-black bg-transparent outline-none"><input type="text" class="border-b border-black bg-transparent outline-none"></div>
+            </div>
+            <div class="mb-8">
+                <p class="text-lg font-semibold mb-3">Work Experience</p>
+                <p class="text-lg mb-1">Most Recent Employer</p>
+                <div class="flex items-center mb-2"><span class="text-lg w-48">Company Name:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+                <div class="flex items-center mb-2"><span class="text-lg w-48">Position:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+                <div class="flex items-center mb-2"><span class="text-lg w-48">Employment Period:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+                <div class="mb-2"><span class="text-lg">Responsibilities:</span><input type="text" class="w-full border-b border-black bg-transparent outline-none mt-1"></div>
+                <div class="flex items-center"><span class="text-lg w-48">Reason for Leaving:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+            </div>
+            <div class="mb-8"><p class="text-lg mb-1">Skills & Qualifications:</p><input type="text" class="w-full border-b border-black bg-transparent outline-none"></div>
+            <div class="mb-8">
+                <div class="grid grid-cols-3 text-lg font-semibold mb-3"><span class="text-center">Name</span><span class="text-center">Position</span><span class="text-center">ContactNumber</span></div>
+                <div class="grid grid-cols-3 gap-2 mb-2"><input type="text" class="border-b border-black bg-transparent outline-none text-center"><input type="text" class="border-b border-black bg-transparent outline-none text-center"><input type="text" class="border-b border-black bg-transparent outline-none text-center"></div>
+                <div class="grid grid-cols-3 gap-2 mb-2"><input type="text" class="border-b border-black bg-transparent outline-none text-center"><input type="text" class="border-b border-black bg-transparent outline-none text-center"><input type="text" class="border-b border-black bg-transparent outline-none text-center"></div>
+                <div class="grid grid-cols-3 gap-2"><input type="text" class="border-b border-black bg-transparent outline-none text-center"><input type="text" class="border-b border-black bg-transparent outline-none text-center"><input type="text" class="border-b border-black bg-transparent outline-none text-center"></div>
+            </div>
+            <div class="mb-8">
+                <p class="text-lg font-semibold mb-3">Emergency Contact</p>
+                <div class="flex items-center mb-2"><span class="text-lg w-40">Name:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+                <div class="flex items-center mb-2"><span class="text-lg w-40">Relationship:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+                <div class="flex items-center mb-2"><span class="text-lg w-40">Contact Number:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+                <div class="flex items-center"><span class="text-lg w-40">Address:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+            </div>
+            <div class="mb-8">
+                <p class="text-lg font-semibold mb-3">Declaration</p>
+                <p class="text-base mb-4 leading-relaxed">I certify that the information provided in this application form is true and complete to the best of my knowledge. I understand that any false information may result in disqualification from employment or termination if employed.</p>
+                <div class="flex items-center mb-2"><span class="text-lg w-48">Applicant Signature:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+                <div class="flex items-center mb-2"><span class="text-lg w-48">Printed Name:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+                <div class="flex items-center"><span class="text-lg w-48">Date:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+            </div>
+            <div class="mb-8">
+                <p class="text-lg font-semibold mb-3">For Office Use Only</p>
+                <div class="flex items-center mb-2"><span class="text-lg w-48">Interview Date:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+                <div class="flex items-center mb-2"><span class="text-lg w-48">Interviewer:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+                <div class="mb-3"><span class="text-lg">Remarks:</span><input type="text" class="w-full border-b border-black bg-transparent outline-none mt-1"></div>
+                <p class="text-lg font-semibold mb-2">Application Status:</p>
+                <div class="flex flex-col gap-1 mb-3 ml-2">
+                    <label class="flex items-center gap-2 text-lg"><input type="checkbox"> Approved</label>
+                    <label class="flex items-center gap-2 text-lg"><input type="checkbox"> Pending</label>
+                    <label class="flex items-center gap-2 text-lg"><input type="checkbox"> Rejected</label>
+                </div>
+                <div class="flex items-center"><span class="text-lg w-48">Authorized Signature:</span><input type="text" class="flex-1 border-b border-black bg-transparent outline-none"></div>
+            </div>
+            <div class="flex justify-end">
+                <button onclick="goToScreen(6)" class="bg-[#E2E2E2] text-black font-bold py-4 px-10 rounded-md text-2xl">Next</button>
+            </div>
+        </div>
+    </div>
+    <button onclick="goToScreen(3)" class="absolute top-4 left-4 text-white font-bold text-lg">← Back to Job Hiring</button>
+</section>
+
+<!-- ===================== SCREEN 6: CONGRATULATIONS / ACCEPTANCE LETTER ===================== -->
+<section id="screen6" class="min-h-screen bg-[#2B1212] p-4 hide relative flex items-center justify-center">
+    <!-- Background layer like your design -->
+    <div class="absolute top-8 left-8 w-[90%] h-[90%] bg-[#A9A9A9] rounded-md"></div>
+    
+    <!-- Main Letter Card -->
+    <div class="relative w-[90%] max-w-2xl h-[85vh] bg-[#E0E0E0] rounded-md p-10 shadow-lg">
+        <h2 class="text-2xl font-bold mb-8">Congratulations! You Have Been Accepted</h2>
+
+        <p class="text-lg mb-6">Dear [Applicant Name],</p>
+
+        <p class="text-lg mb-3">
+            Congratulations! We are pleased to offer you the position of [Job Title] at [Company Name].
+        </p>
+        <p class="text-lg mb-3">
+            Your start date is [Start Date]. Additional onboarding details will be provided before your first day.
+        </p>
+        <p class="text-lg mb-3">
+            We look forward to having you join our team.
+        </p>
+        <p class="text-lg mb-8">Best regards,</p>
+
+        <p class="text-lg">[HR Manager Name]</p>
+        <p class="text-lg">[Company Name]</p>
+    </div>
+
+    <!-- Back Button -->
+    <button onclick="goToScreen(4)" class="absolute top-4 left-4 text-white font-bold text-lg">← Back to Application</button>
+</section>
+
+<script>
+function goToScreen(num) {
+    document.querySelectorAll('section[id^="screen"]').forEach(s => s.classList.add('hide'));
+    document.getElementById('screen'+num).classList.remove('hide');
+}
+function openSubPage(id) {
+    document.querySelectorAll('#screen2 > div[id^="page"]').forEach(el => el.classList.add('hide'));
+    document.getElementById(id).classList.remove('hide');
+}
+function closeSubPage(id) {
+    document.getElementById(id).classList.add('hide');
+}
+
+// ✅ DYNAMIC JOB DESCRIPTION
+function showJobDesc(company) {
+    let desc = "";
+    if (company === "Jollibee") {
+        desc = `
+            <h3 class="font-bold text-xl mb-2">JOLLIBEE - Service Crew</h3>
+            <p><strong>Job Summary:</strong> Responsible for serving customers, preparing food, and maintaining cleanliness in the store.</p>
+            <br>
+            <p><strong>Requirements:</strong></p>
+            <ul class="list-disc pl-5 mb-2">
+                <li>At least High School Graduate</li>
+                <li>Customer-oriented and friendly</li>
+                <li>Willing to work shifting schedules, weekends, and holidays</li>
+            </ul>
+            <p><strong>Benefits:</strong> Meal allowance, uniform provided, health insurance, performance bonus.</p>
+        `;
+    } else if (company === "Gaisano") {
+        desc = `
+            <h3 class="font-bold text-xl mb-2">GAISANO - Sales Associate / Cashier</h3>
+            <p><strong>Job Summary:</strong> Assist customers, handle payments, arrange merchandise, and ensure store orderliness.</p>
+            <br>
+            <p><strong>Requirements:</strong></p>
+            <ul class="list-disc pl-5 mb-2">
+                <li>High School / College Level</li>
+                <li>Good communication skills</li>
+                <li>Honest, reliable, and can work under pressure</li>
+            </ul>
+            <p><strong>Benefits:</strong> Staff discount, paid leaves, government mandatory benefits.</p>
+        `;
+    } else if (company === "BPO") {
+        desc = `
+            <h3 class="font-bold text-xl mb-2">BPO - Customer Service Representative</h3>
+            <p><strong>Job Summary:</strong> Answer calls, resolve inquiries, assist with orders, and provide excellent support to clients.</p>
+            <br>
+            <p><strong>Requirements:</strong></p>
+            <ul class="list-disc pl-5 mb-2">
+                <li>College Level / Graduate</li>
+                <li>Good English communication skills</li>
+                <li>Computer literate and fast learner</li>
+                <li>Willing to work night shifts and holidays</li>
+            </ul>
+            <p><strong>Benefits:</strong> Competitive salary, night differential, HMO, allowance, career growth.</p>
+        `;
+    }
+    document.getElementById("jobDescText").innerHTML = desc;
+    goToScreen(5);
+}
+
+// BUTTONS NAVIGATION
+document.getElementById('btnApply').addEventListener('click', () => goToScreen(3));
+document.getElementById('bigApplyBtn').addEventListener('click', () => goToScreen(3));
+document.getElementById('btnRatings').addEventListener('click', () => openSubPage('pageRatings'));
+document.getElementById('btnAbout').addEventListener('click', () => openSubPage('pageAbout'));
+document.getElementById('infoBtn').addEventListener('click', () => openSubPage('pageInfo'));
+</script>
+</body>
+</html>
